@@ -17,14 +17,16 @@ Faze se rade redom. Nakon svake faze: provjera kriterija, pitanja za obranu, dop
 
 Najvažnija faza. Cijela tema ovisi o tome koliko se proizvoda iz Open Food Factsa može spojiti s cijenama, a to još nije provjereno na stvarnim podacima.
 
-- [ ] Jedan zahtjev na OFF API (100 proizvoda): provjeriti filtar za Hrvatsku, stvarni `page_size`, `count` i sadrže li proizvodi tražena polja
-- [ ] Popis arhiva s cijene.dev, preuzeta jedna arhiva završenog dana, pregledani stupci i sadržaj `unit` i `unit_price`
-- [ ] Probno spajanje po `ean`: koliko od 100 OFF proizvoda ima cijenu
-- [ ] Pet fotografija sa S3 spremišta
-- [ ] Wikipedija: jedna tablica u DataFrame
+- [x] Jedan zahtjev na OFF API (100 proizvoda): provjeriti filtar za Hrvatsku, stvarni `page_size`, `count` i sadrže li proizvodi tražena polja
+- [x] Popis arhiva s cijene.dev, preuzeta jedna arhiva završenog dana, pregledani stupci i sadržaj `unit` i `unit_price`
+- [x] Probno spajanje po `ean`: koliko od 100 OFF proizvoda ima cijenu
+- [x] Pet fotografija sa S3 spremišta
+- [x] Wikipedija: jedna tablica u DataFrame
 
 **Gotovo kad:** imamo procjenu broja proizvoda koji imaju i Nutri-Score i cijenu za puni uzorak.
 **Odluka:** radni cilj je barem 200 takvih proizvoda i barem 20 u svakoj ocjeni Nutri-Scorea koju uspoređujemo. Ako to ne izgleda dostižno, stani i s Lovrom prođi opcije iz `docs/IZVORI.md`.
+
+**Rezultat (22. 12. 2026., arhiva cijena od 18. 12. 2026.):** od 100 najskeniranijih proizvoda 77 ima cijenu, a 76 cijenu i Nutri-Score (a 20, b 9, c 12, d 15, e 20). Za cilj od 200 proizvoda dovoljno je da se od preostalih 400 podudara 31 %. Najslabija je ocjena b. Odluku o nastavku donosi Lovro.
 
 ## Faza 2: Potpuno prikupljanje
 
@@ -40,10 +42,12 @@ Najvažnija faza. Cijela tema ovisi o tome koliko se proizvoda iz Open Food Fact
 Redoslijed s predavanja: pregled, nedostajuće vrijednosti, duplikati, tipovi, tekst i kategorije, nelogične vrijednosti.
 
 - [ ] Proizvodi: `ean`, naziv, marka, kategorija, Nutri-Score (samo a do e, ostalo kao nedostajuće), NOVA, šećeri, sol, masti, energija
+- [ ] Samo hrana za ljude: provjeriti ima li među OFF proizvodima hrane za životinje (npr. kategorija `en:pet-foods`) i izbaciti je. Oprez: `en:animal-fats` je maslac, to ostaje
 - [ ] Nelogične vrijednosti: negativne ili više od 100 g na 100 g
 - [ ] Kategorije svedene na 8 do 12 razumljivih skupina; pravila dodjele vidljiva u bilježnici, ostatak ide u "ostalo"
 - [ ] Aditivi: regex `e\d{3,4}[a-f]?` nakon uklanjanja razmaka i crtica (`en:e322i` u `e322`, `en:e150a` ostaje `e150a`)
 - [ ] Cijene: samo retci s pravim barkodom (bez oblika `lanac:sifra`), pretvorba u broj, izbacivanje nula
+- [ ] Cijena po jedinici: pronaći retke u kojima je prepisana cijena pakiranja i odrediti je li jedinica kg ili L
 - [ ] Tablica odluka o čišćenju: korak, broj zahvaćenih redaka, razlog
 
 ## Faza 4: Integracija i značajke fotografija
