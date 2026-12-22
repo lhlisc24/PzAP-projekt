@@ -1,0 +1,116 @@
+# Plan rada
+
+Faze se rade redom. Nakon svake faze: provjera kriterija, pitanja za obranu, dopuna AI dnevnika, izvoz razgovora, commit.
+
+## Faza 0: Postavljanje
+
+- [x] Javni GitHub repozitorij s README-om, `.gitignore` predloškom za Python i licencom GPL-3.0; kloniran na Mac
+- [x] Datoteke iz ovog paketa kopirane u korijen repozitorija
+- [x] U `.gitignore` dodano: `data/`, `kontakt.txt`, `.venv/`, `docs/UPUTE_KOLEGIJA.md`, `.DS_Store`
+- [x] `.venv`, `requirements.txt` (pandas, matplotlib, requests, beautifulsoup4, pillow, sqlalchemy, flask, jupyterlab)
+- [x] `kontakt.txt` s e-mail adresom za User-Agent (samo lokalno)
+- [x] `projekt.ipynb` s praznim naslovima svih poglavlja
+
+**Gotovo kad:** svi importi rade u bilježnici, a `git status` ne pokazuje ništa iz `data/` ni `kontakt.txt`.
+
+## Faza 1: Probno prikupljanje i provjera izvedivosti
+
+Najvažnija faza. Cijela tema ovisi o tome koliko se proizvoda iz Open Food Factsa može spojiti s cijenama, a to još nije provjereno na stvarnim podacima.
+
+- [ ] Jedan zahtjev na OFF API (100 proizvoda): provjeriti filtar za Hrvatsku, stvarni `page_size`, `count` i sadrže li proizvodi tražena polja
+- [ ] Popis arhiva s cijene.dev, preuzeta jedna arhiva završenog dana, pregledani stupci i sadržaj `unit` i `unit_price`
+- [ ] Probno spajanje po `ean`: koliko od 100 OFF proizvoda ima cijenu
+- [ ] Pet fotografija sa S3 spremišta
+- [ ] Wikipedija: jedna tablica u DataFrame
+
+**Gotovo kad:** imamo procjenu broja proizvoda koji imaju i Nutri-Score i cijenu za puni uzorak.
+**Odluka:** radni cilj je barem 200 takvih proizvoda i barem 20 u svakoj ocjeni Nutri-Scorea koju uspoređujemo. Ako to ne izgleda dostižno, stani i s Lovrom prođi opcije iz `docs/IZVORI.md`.
+
+## Faza 2: Potpuno prikupljanje
+
+- [ ] OFF: 5 stranica po 100 proizvoda, sortirano po broju skeniranja; sirovi JSON po stranici u `data/raw/off/`
+- [ ] Cijene: ista arhiva iz faze 1, datum zapisan u bilježnicu
+- [ ] Fotografije: verzija od 400 px za proizvode koji imaju Nutri-Score, najviše 300, jedna po jedna uz pauzu
+- [ ] Wikipedija: sve tablice E-brojeva, spremljen i HTML stranice
+
+**Gotovo kad:** ponovno pokretanje bilježnice ništa ne preuzima, a svaki skup ima ispisan broj zapisa.
+
+## Faza 3: Čišćenje
+
+Redoslijed s predavanja: pregled, nedostajuće vrijednosti, duplikati, tipovi, tekst i kategorije, nelogične vrijednosti.
+
+- [ ] Proizvodi: `ean`, naziv, marka, kategorija, Nutri-Score (samo a do e, ostalo kao nedostajuće), NOVA, šećeri, sol, masti, energija
+- [ ] Nelogične vrijednosti: negativne ili više od 100 g na 100 g
+- [ ] Kategorije svedene na 8 do 12 razumljivih skupina; pravila dodjele vidljiva u bilježnici, ostatak ide u "ostalo"
+- [ ] Aditivi: regex `e\d{3,4}[a-f]?` nakon uklanjanja razmaka i crtica (`en:e322i` u `e322`, `en:e150a` ostaje `e150a`)
+- [ ] Cijene: samo retci s pravim barkodom (bez oblika `lanac:sifra`), pretvorba u broj, izbacivanje nula
+- [ ] Tablica odluka o čišćenju: korak, broj zahvaćenih redaka, razlog
+
+## Faza 4: Integracija i značajke fotografija
+
+- [ ] Cijene: filtrirati na `ean` iz OFF-a prije spajanja `prices` i `products` (unutar lanca po `product_id`), zatim medijan po proizvodu i lancu
+- [ ] `merge` proizvoda i cijena po `ean`
+- [ ] `explode` aditiva u tablicu parova proizvod i aditiv, pa `merge` s Wikipedijom po E-broju
+- [ ] Aditivi kojih nema na Wikipediji ostaju u tablici `aditivi` bez naziva i namjene (inače strani ključ ne vrijedi); ispisati koliko ih je
+- [ ] Pillow: srednjih 60 % slike (manje pozadine), RGB, smanjenje, prosječna svjetlina, dominantna boja (`quantize`) svrstana u nekoliko naziva boja
+- [ ] Ručna provjera: 10 nasumičnih proizvoda (barkod, naziv i cijena se slažu) i 10 fotografija (boja odgovara onome što se vidi)
+
+## Faza 5: Baza podataka
+
+Četiri tablice, SQLAlchemy Core:
+
+| Tablica | Ključ | Stupci |
+|---|---|---|
+| `proizvodi` | `ean` | naziv, marka, kategorija, nutriscore, nova, seceri, sol, masti, energija, svjetlina, boja |
+| `cijene` | `ean` + `lanac` | cijena, cijena_po_jedinici, jedinica, datum |
+| `aditivi` | `e_broj` | naziv, namjena, status |
+| `proizvod_aditiv` | `ean` + `e_broj` | samo ključevi (veza M:N) |
+
+- [ ] Primarni i strani ključevi definirani; SQLite strane ključeve ne provjerava sam, pa pisati i provjeru u bilježnici
+- [ ] Broj redaka u bazi jednak broju u DataFrameovima
+- [ ] ER dijagram ili tablica s opisom sheme u dokumentaciji
+
+## Faza 6: REST API (`api.py`)
+
+Obavezan argument `--db`, port 5001, odgovori u JSON-u.
+
+| Metoda i ruta | Radi |
+|---|---|
+| GET `/proizvodi?kategorija=&nutriscore=&limit=` | popis s filtrima |
+| GET `/proizvodi/<ean>` | jedan proizvod s cijenama i aditivima |
+| POST `/proizvodi` | dodavanje (201; 400 ako nedostaje `ean` ili `naziv`; 409 ako postoji) |
+| PUT `/proizvodi/<ean>` | izmjena |
+| DELETE `/proizvodi/<ean>` | brisanje zajedno s povezanim retcima (204) |
+| GET `/aditivi/<e_broj>` | aditiv i proizvodi koji ga sadrže |
+
+- [ ] Nepostojeći zapis vraća 404 s porukom
+- [ ] U bilježnici: pokretanje preko `subprocess.Popen`, poziv svake rute preko `requests`, gašenje procesa na kraju
+- [ ] POST, PUT i DELETE pokazati na izmišljenom proizvodu `ean` = `0000000000000`, da stvarni podaci ostanu isti
+
+## Faza 7: Analiza i vizualizacija
+
+Podaci za analizu čitaju se iz baze.
+
+1. **Kvaliteta po kategorijama:** udjeli ocjena Nutri-Scorea i NOVA skupina po kategoriji (`pivot_table`), medijan šećera i soli. Složeni stupčasti graf.
+2. **Aditivi:** 10 najčešćih, njihova namjena, prosječan broj aditiva po kategoriji i NOVA skupini. Vodoravni stupčasti graf.
+3. **Jesu li proizvodi s boljom ocjenom skuplji:** uspoređivati cijenu po jedinici (kg ili L), ne cijenu pakiranja, i to unutar iste kategorije i jedinice (`transform`: odstupanje od medijana kategorije). Kutijasti dijagram.
+4. **Ambalaža:** svjetlina i dominantna boja prema Nutri-Scoreu. Kutijasti dijagram i tablica udjela.
+
+- [ ] Uz svaki rezultat veličina skupina i dvije do tri rečenice tumačenja koje Lovro potvrdi
+- [ ] Ako nema povezanosti, to je također rezultat i tako se piše
+
+## Faza 8: Dokumentacija
+
+- [ ] Uvod s motivacijom i izjavom o korištenju UI-ja, opis implementacije, prikaz rada, zaključak
+- [ ] Kritički osvrt: ručno uneseni podaci u OFF-u, uzorak najskeniranijih proizvoda nije slučajan, cijene jednog dana, amaterske fotografije s pozadinom, procjena što UI radi dobro, a što loše, moguća primjena
+- [ ] Literatura u IEEE stilu, provjera citata u oba smjera
+- [ ] Reference i oznake uz sve dijelove nastale uz pomoć UI-ja; `docs/AI_DNEVNIK.md` i `ai_razgovori/` potpuni
+
+## Faza 9: Predaja i obrana
+
+- [ ] Restart i Run All bez greške; bilježnica predana s vidljivim rezultatima
+- [ ] README: opis, pokretanje korak po korak, izvori i licence
+- [ ] Kloniranje repozitorija u praznu mapu i pokretanje prema README-u
+- [ ] Prolazak kroz `docs/UPUTE_KOLEGIJA.md` točku po točku
+- [ ] Predaja na Moodle
+- [ ] Probna obrana: Lovro objašnjava svaku fazu bez gledanja u bilješke, a ti postavljaš pitanja

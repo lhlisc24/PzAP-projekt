@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Projekt
+data/
+kontakt.txt
+.venv/
+docs/UPUTE_KOLEGIJA.md
+.DS_Store
