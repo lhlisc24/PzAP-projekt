@@ -124,8 +124,23 @@ Podaci za analizu čitaju se iz baze.
 3. **Jesu li proizvodi s boljom ocjenom skuplji:** uspoređivati cijenu po jedinici (kg ili L), ne cijenu pakiranja, i to unutar iste kategorije i jedinice (`transform`: odstupanje od medijana kategorije). Kutijasti dijagram.
 4. **Ambalaža:** svjetlina i dominantna boja prema Nutri-Scoreu. Kutijasti dijagram i tablica udjela.
 
-- [ ] Uz svaki rezultat veličina skupina i dvije do tri rečenice tumačenja koje Lovro potvrdi
-- [ ] Ako nema povezanosti, to je također rezultat i tako se piše
+- [x] Uz svaki rezultat veličina skupina i dvije do tri rečenice tumačenja koje Lovro potvrdi
+- [x] Ako nema povezanosti, to je također rezultat i tako se piše
+
+**Rezultat (29. 12. 2026.); Lovro je pregledao tumačenja:**
+1. Najbolje ocjene imaju voće, povrće i orašasti plodovi (48 % A), najlošije slatkiši, keksi i slatki namazi (84 % D ili E).
+2. Najčešći aditivi: E330 (60), E322 (57), E500 (50). NOVA 4 ima prosječno 2,94 aditiva.
+3. Bolja ocjena nije skuplja: odstupanje od medijana kategorije je -31 % za A, +26 % za D i 0 % za E. Bez proizvoda koji se prodaju samo u Lidlu ostaju 3 proizvoda s ocjenom A, pa se utjecaj ocjene i trgovine ne može razdvojiti.
+4. Ambalaža se prema ocjeni gotovo ne razlikuje.
+
+**Za fazu 8 pronaći i citirati izvore:** kako se računa Nutri-Score (šećeri i sol) i kako se određuje NOVA 4 (aditivi). Te su tvrdnje u bilježnici zasad bez reference.
+
+**Statistička provjera (izvan bilježnice, bootstrap i permutacijski testovi):**
+- A je jeftiniji od ostalih unutar svojih kategorija (p = 0,004), D skuplji (p < 0,001). 95 % interval medijana: A od -45 do -6 %, D od 11 do 34 %.
+- Svjetlina (p = 0,13) i boja (p = 0,37) ne razlikuju se značajno prema ocjeni.
+- NOVA 4: prosječno 2,9 aditiva (2,6 do 3,3), jasno više od ostalih skupina.
+- Voće i povrće te kruh i tjestenina ne razlikuju se pouzdano po udjelu ocjene A (33 do 62 % i 29 do 54 %).
+- Ispravljena pogreška: usporedba bez Lidla prvo je koristila medijan koji je i dalje sadržavao Lidlove cijene.
 
 ## Faza 8: Dokumentacija
 
