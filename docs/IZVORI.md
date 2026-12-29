@@ -13,6 +13,7 @@ Pregledano u službenoj dokumentaciji 22. 12. 2026. Pozivi su isprobani 22. 12. 
 - **Količina:** dokumentacija za više od nekoliko stotina proizvoda traži preuzimanje cijelog izvoza umjesto API-ja. Zato je uzorak 500 proizvoda, a ne svih oko 8.000 iz Hrvatske.
 - Barkodovi koji počinju s 200 mogu biti interne oznake i neće se spojiti s cijenama.
 - Licenca baze: ODbL.
+- **Provjereno u fazi 2:** stranica 1 preuzeta je 22. 12., a stranice 2 do 5 29. 12. 2026. Poredak se u međuvremenu pomaknuo: 22 ponovljena proizvoda, a neki su mogli i ispasti iz uzorka. Poslužitelj je više puta vratio 503; pomoglo je čekanje od desetak minuta. Nutri-Score može biti i `not-applicable`. Na kasnijim stranicama nekim proizvodima nedostaju polja (`nutriments`, `additives_tags`, `nova_group`, naziv).
 - **Provjereno u fazi 1:** filtar vraća samo hrvatske proizvode (`count` 8274), sva polja postoje. `page_count` u odgovoru je broj proizvoda na stranici, a ne broj stranica. Prazan naziv ili marka dolaze kao prazan tekst, a ne kao nedostajuća vrijednost. Nutri-Score može biti `unknown`. Dio barkodova ima 8 znamenki.
 
 ## 2. Fotografije ambalaže (JPEG, binarni format)
@@ -23,6 +24,7 @@ Pregledano u službenoj dokumentaciji 22. 12. 2026. Pozivi su isprobani 22. 12. 
 - Putanja: barkod od 13 znamenki podijeljen na 3/3/3/4. Datoteka: `<id slike>.400.jpg` (visina 400 px).
 - Id prednje fotografije: u polju `images`, ključ `front_<jezik>`, podatak `imgid`.
 - Spremište se sinkronizira mjesečno, pa najnovije slike mogu nedostajati. Nedostajuću sliku preskočiti i zabilježiti.
+- **Provjereno u fazi 2:** 298 od 300 fotografija preuzeto, sve se otvaraju, ukupno oko 7 MB.
 - **Provjereno u fazi 1:** 5 od 5 fotografija preuzeto. Svih 100 proizvoda ima neku prednju fotografiju, `front_hr` njih 51. Prednost: `front_hr`, `front_en`, pa bilo koja `front_`.
 - To su izvorne, neobrezane fotografije korisnika. Pozadina utječe na boju, zato se uzima sredina slike.
 
@@ -48,6 +50,7 @@ Pregledano u službenoj dokumentaciji 22. 12. 2026. Pozivi su isprobani 22. 12. 
 - Stupci: `Code | Name(s) | Purpose | Status`. Tablica bojila umjesto `Purpose` ima `Colour`, pa se namjena upisuje kao "bojilo".
 - Oznake su oblika `E100`, `E101a`. Podvrste (i), (ii) su u stupcu s nazivom. `Status` je često prazan.
 - Status je podatak s Wikipedije, a ne pravni izvor. Tako ga i navesti.
+- **Provjereno u fazi 2:** 597 E-brojeva bez duplikata. Dvije oznake imaju dodatak u zagradi: `E1604 (also E1601)` i `E1639 (also 1600)`. Namjena je kod dijela prazna.
 - **Provjereno u fazi 1:** 15 tablica sa stupcem `Code`; u tekstu ostaju oznake bilješki poput `[ 14 ]`. Verzija: https://en.wikipedia.org/w/index.php?title=E_number&oldid=1391552282
 - Zapisati trajnu poveznicu na verziju stranice. Licenca: CC BY-SA.
 

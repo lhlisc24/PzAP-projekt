@@ -30,12 +30,14 @@ Najvažnija faza. Cijela tema ovisi o tome koliko se proizvoda iz Open Food Fact
 
 ## Faza 2: Potpuno prikupljanje
 
-- [ ] OFF: 5 stranica po 100 proizvoda, sortirano po broju skeniranja; sirovi JSON po stranici u `data/raw/off/`
-- [ ] Cijene: ista arhiva iz faze 1, datum zapisan u bilježnicu
-- [ ] Fotografije: verzija od 400 px za proizvode koji imaju Nutri-Score, najviše 300, jedna po jedna uz pauzu
-- [ ] Wikipedija: sve tablice E-brojeva, spremljen i HTML stranice
+- [x] OFF: 5 stranica po 100 proizvoda, sortirano po broju skeniranja; sirovi JSON po stranici u `data/raw/off/`
+- [x] Cijene: ista arhiva iz faze 1, datum zapisan u bilježnicu
+- [x] Fotografije: verzija od 400 px za proizvode koji imaju Nutri-Score, najviše 300, jedna po jedna uz pauzu
+- [x] Wikipedija: sve tablice E-brojeva, spremljen i HTML stranice
 
 **Gotovo kad:** ponovno pokretanje bilježnice ništa ne preuzima, a svaki skup ima ispisan broj zapisa.
+
+**Rezultat (29. 12. 2026.):** 500 preuzetih, 478 različitih proizvoda. U cjeniku ih je 338, a 311 ima i Nutri-Score (a 60, b 26, c 80, d 69, e 76), pa je radni cilj ispunjen. Fotografija: 298 za prvih 300 takvih proizvoda. E-brojeva: 597. "U cjeniku" znači da barkod postoji u popisu proizvoda lanca; same cijene spajaju se u fazi 4.
 
 ## Faza 3: Čišćenje
 
