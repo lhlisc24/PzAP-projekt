@@ -83,14 +83,18 @@ Redoslijed s predavanja: pregled, nedostajuće vrijednosti, duplikati, tipovi, t
 
 | Tablica | Ključ | Stupci |
 |---|---|---|
-| `proizvodi` | `ean` | naziv, marka, kategorija, nutriscore, nova, seceri, sol, masti, energija, svjetlina, boja |
+| `proizvodi` | `ean` | naziv, marka, kategorija, nutriscore, nova, energija, masti, seceri, sol, svjetlina, boja |
 | `cijene` | `ean` + `lanac` | cijena, cijena_po_jedinici, jedinica, datum |
 | `aditivi` | `e_broj` | naziv, namjena, status |
 | `proizvod_aditiv` | `ean` + `e_broj` | samo ključevi (veza M:N) |
 
-- [ ] Primarni i strani ključevi definirani; SQLite strane ključeve ne provjerava sam, pa pisati i provjeru u bilježnici
-- [ ] Broj redaka u bazi jednak broju u DataFrameovima
-- [ ] ER dijagram ili tablica s opisom sheme u dokumentaciji
+- [x] Primarni i strani ključevi definirani; SQLite strane ključeve ne provjerava sam, pa pisati i provjeru u bilježnici
+- [x] Broj redaka u bazi jednak broju u DataFrameovima
+- [x] ER dijagram ili tablica s opisom sheme u dokumentaciji
+
+**Rezultat (29. 12. 2026.):** `data/proizvodi.db` (oko 0,5 MB): proizvodi 476, cijene 3618, aditivi 123, proizvod_aditiv 767 redaka, jednako kao u DataFrameovima. `PRAGMA foreign_key_check` ne nalazi neispravne veze. Baza se pri svakom pokretanju bilježnice gradi ispočetka.
+
+**Za fazu 6:** SQLite strane ključeve ne provjerava pri upisu, pa API pri brisanju proizvoda mora sam obrisati i povezane retke. Promjene napravljene preko API-ja nestaju kad se bilježnica ponovno pokrene.
 
 ## Faza 6: REST API (`api.py`)
 
