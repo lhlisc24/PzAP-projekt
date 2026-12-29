@@ -98,7 +98,7 @@ Redoslijed s predavanja: pregled, nedostajuće vrijednosti, duplikati, tipovi, t
 
 ## Faza 6: REST API (`api.py`)
 
-Obavezan argument `--db`, port 5001, odgovori u JSON-u.
+Obavezan argument `--db`, port 5050 (neobavezni argument `--port`), odgovori u JSON-u.
 
 | Metoda i ruta | Radi |
 |---|---|
@@ -109,9 +109,11 @@ Obavezan argument `--db`, port 5001, odgovori u JSON-u.
 | DELETE `/proizvodi/<ean>` | brisanje zajedno s povezanim retcima (204) |
 | GET `/aditivi/<e_broj>` | aditiv i proizvodi koji ga sadrže |
 
-- [ ] Nepostojeći zapis vraća 404 s porukom
-- [ ] U bilježnici: pokretanje preko `subprocess.Popen`, poziv svake rute preko `requests`, gašenje procesa na kraju
-- [ ] POST, PUT i DELETE pokazati na izmišljenom proizvodu `ean` = `0000000000000`, da stvarni podaci ostanu isti
+- [x] Nepostojeći zapis vraća 404 s porukom
+- [x] U bilježnici: pokretanje preko `subprocess.Popen`, poziv svake rute preko `requests`, gašenje procesa na kraju
+- [x] POST, PUT i DELETE pokazati na izmišljenom proizvodu `ean` = `0000000000000`, da stvarni podaci ostanu isti
+
+**Rezultat (29. 12. 2026.):** `api.py` ima svih šest ruta. Ispitan je na kopiji baze: uspješni zahtjevi i greške 400, 404 i 409, a brisanje proizvoda briše i njegove cijene i veze s aditivima. Prikaz u 3. poglavlju bilježnice ne mijenja stvarne podatke. Planirani port 5001 na ovom je Macu zauzet drugim programom.
 
 ## Faza 7: Analiza i vizualizacija
 

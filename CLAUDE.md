@@ -100,5 +100,5 @@ Na projektu je dopuštena razina 4: UI smije generirati veće dijelove, ali se s
 source .venv/bin/activate
 pip install -r requirements.txt
 jupyter lab projekt.ipynb
-python api.py --db data/proizvodi.db     # http://127.0.0.1:5001 (na Macu port 5000 često zauzima AirPlay)
+python api.py --db data/proizvodi.db     # http://127.0.0.1:5050 (portovi 5000 i 5001 na ovom su Macu zauzeti; drugi port: --port)
 ```
