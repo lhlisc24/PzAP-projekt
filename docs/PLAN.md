@@ -62,12 +62,20 @@ Redoslijed s predavanja: pregled, nedostajuće vrijednosti, duplikati, tipovi, t
 
 ## Faza 4: Integracija i značajke fotografija
 
-- [ ] Cijene: filtrirati na `ean` iz OFF-a prije spajanja `prices` i `products` (unutar lanca po `product_id`), zatim medijan po proizvodu i lancu
-- [ ] `merge` proizvoda i cijena po `ean`
-- [ ] `explode` aditiva u tablicu parova proizvod i aditiv, pa `merge` s Wikipedijom po E-broju
-- [ ] Aditivi kojih nema na Wikipediji ostaju u tablici `aditivi` bez naziva i namjene (inače strani ključ ne vrijedi); ispisati koliko ih je
-- [ ] Pillow: srednjih 60 % slike (manje pozadine), RGB, smanjenje, prosječna svjetlina, dominantna boja (`quantize`) svrstana u nekoliko naziva boja
-- [ ] Ručna provjera: 10 nasumičnih proizvoda (barkod, naziv i cijena se slažu) i 10 fotografija (boja odgovara onome što se vidi)
+- [x] Cijene: filtrirati na `ean` iz OFF-a prije spajanja `prices` i `products` (unutar lanca po `product_id`), zatim medijan po proizvodu i lancu
+- [x] `merge` proizvoda i cijena po `ean`
+- [x] `explode` aditiva u tablicu parova proizvod i aditiv, pa `merge` s Wikipedijom po E-broju
+- [x] Aditivi kojih nema na Wikipediji ostaju u tablici `aditivi` bez naziva i namjene (inače strani ključ ne vrijedi); ispisati koliko ih je
+- [x] Pillow: srednjih 60 % slike (manje pozadine), RGB, smanjenje, prosječna svjetlina, dominantna boja (`quantize`) svrstana u nekoliko naziva boja
+- [x] Ručna provjera: 10 nasumičnih proizvoda (barkod, naziv i cijena se slažu) i 10 fotografija (boja odgovara onome što se vidi)
+
+**Rezultat (29. 12. 2026.):** cijenu ima 336 od 476 proizvoda (71 %), 117 od 123 aditiva ima podatke s Wikipedije, značajke fotografije ima 298 proizvoda. Boje: smeđa i bež 97, siva i crna 61, bijela 40, crvena 31, žuta i narančasta 30, plava i ljubičasta 29, zelena 10 (premala skupina, ne tumačiti).
+
+**Ručna provjera (Lovro):** 10 od 10 proizvoda odgovara nazivom i cijenom, 8 od 10 boja je točno. Pogrešne su tuna Rio Mare (uzeta boja limenke umjesto omota) i Red Bull (dvije nijanse plave brojene odvojeno, pa je prevladala bijela).
+
+**Isprobano i odbačeno:** zbrajanje nijansi iste skupine popravlja Red Bull, ali kvari druge fotografije, pa ukupno nije jasno bolje.
+
+**Za fazu 5:** tablice su `integrirani` (proizvodi), `cijene_lanaca`, `popis_aditiva` i `proizvod_aditiv`.
 
 ## Faza 5: Baza podataka
 
