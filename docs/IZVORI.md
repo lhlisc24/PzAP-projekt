@@ -13,6 +13,7 @@ Pregledano u službenoj dokumentaciji 22. 12. 2026. Pozivi su isprobani 22. 12. 
 - **Količina:** dokumentacija za više od nekoliko stotina proizvoda traži preuzimanje cijelog izvoza umjesto API-ja. Zato je uzorak 500 proizvoda, a ne svih oko 8.000 iz Hrvatske.
 - Barkodovi koji počinju s 200 mogu biti interne oznake i neće se spojiti s cijenama.
 - Licenca baze: ODbL.
+- **Provjereno u fazi 3:** među proizvodima ima i kozmetike (`en:Soap`, `en:body-creams`). Prazna lista aditiva može značiti i da sastojci nisu uneseni, a ne samo da aditiva nema (nije provjereno).
 - **Provjereno u fazi 2:** stranica 1 preuzeta je 22. 12., a stranice 2 do 5 29. 12. 2026. Poredak se u međuvremenu pomaknuo: 22 ponovljena proizvoda, a neki su mogli i ispasti iz uzorka. Poslužitelj je više puta vratio 503; pomoglo je čekanje od desetak minuta. Nutri-Score može biti i `not-applicable`. Na kasnijim stranicama nekim proizvodima nedostaju polja (`nutriments`, `additives_tags`, `nova_group`, naziv).
 - **Provjereno u fazi 1:** filtar vraća samo hrvatske proizvode (`count` 8274), sva polja postoje. `page_count` u odgovoru je broj proizvoda na stranici, a ne broj stranica. Prazan naziv ili marka dolaze kao prazan tekst, a ne kao nedostajuća vrijednost. Nutri-Score može biti `unknown`. Dio barkodova ima 8 znamenki.
 
@@ -38,9 +39,10 @@ Pregledano u službenoj dokumentaciji 22. 12. 2026. Pozivi su isprobani 22. 12. 
 - `product_id` vrijedi samo unutar jednog lanca. Nikad ne spajati preko svih lanaca bez stupca `lanac`.
 - Arhiva se tijekom dana mijenja. Uzeti završen dan, zapisati datum i do kraja projekta koristiti istu.
 - Besplatno za nekomercijalnu upotrebu. Točnost nije zajamčena. Licenca samih podataka nije navedena.
+- **Provjereno u fazi 3:** `barcode` kraći od 8 znamenki interna je šifra i ista šifra može značiti različite proizvode. Količina iz cijene po jedinici razlikuje se i kod konzervi, jer neki lanci računaju ukupnu, a neki ocijeđenu masu.
 - **Provjereno u fazi 1** (arhiva 18. 12. 2026., 390 MB, 41 lanac; koristimo ih 39, bez `petcentar` i `zoocity`, jer prodaju proizvode za životinje):
   - `unit` nije pouzdan: svaki lanac ima svoje oznake, a `ko` ili `KOM` stoji i uz proizvode s cijenom po kilogramu. Jedinicu (kg ili L) treba odrediti u čišćenju.
-  - `unit_price` je dosljedan u 796 od 841 usporedivog para proizvod i lanac. U 41 od 45 odstupanja prepisana je cijena pakiranja (uglavnom `stanic`, `boskovic`, `zabac`). To je izračunato u ranijoj, složenijoj verziji ćelije; u bilježnici je sada samo primjer Nutelle, a potpuna provjera dolazi u fazi 3.
+  - `unit_price` je dosljedan u 796 od 841 usporedivog para proizvod i lanac. U 41 od 45 odstupanja prepisana je cijena pakiranja (uglavnom `stanic`, `boskovic`, `zabac`). To je izračunato na probnih 100 proizvoda; za sve proizvode ispravak je u poglavlju 2.3.4 bilježnice.
   - Od 77 spojenih proizvoda 31 se prodaje samo u Lidlu.
 - Čitati izravno iz ZIP-a, lanac po lanac, uz `usecols` i `dtype=str` za oznake.
 

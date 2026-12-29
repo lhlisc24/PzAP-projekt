@@ -43,14 +43,22 @@ Najvažnija faza. Cijela tema ovisi o tome koliko se proizvoda iz Open Food Fact
 
 Redoslijed s predavanja: pregled, nedostajuće vrijednosti, duplikati, tipovi, tekst i kategorije, nelogične vrijednosti.
 
-- [ ] Proizvodi: `ean`, naziv, marka, kategorija, Nutri-Score (samo a do e, ostalo kao nedostajuće), NOVA, šećeri, sol, masti, energija
-- [ ] Samo hrana za ljude: provjeriti ima li među OFF proizvodima hrane za životinje (npr. kategorija `en:pet-foods`) i izbaciti je. Oprez: `en:animal-fats` je maslac, to ostaje
-- [ ] Nelogične vrijednosti: negativne ili više od 100 g na 100 g
-- [ ] Kategorije svedene na 8 do 12 razumljivih skupina; pravila dodjele vidljiva u bilježnici, ostatak ide u "ostalo"
-- [ ] Aditivi: regex `e\d{3,4}[a-f]?` nakon uklanjanja razmaka i crtica (`en:e322i` u `e322`, `en:e150a` ostaje `e150a`)
-- [ ] Cijene: samo retci s pravim barkodom (bez oblika `lanac:sifra`), pretvorba u broj, izbacivanje nula
-- [ ] Cijena po jedinici: pronaći retke u kojima je prepisana cijena pakiranja i odrediti je li jedinica kg ili L
-- [ ] Tablica odluka o čišćenju: korak, broj zahvaćenih redaka, razlog
+- [x] Proizvodi: `ean`, naziv, marka, kategorija, Nutri-Score (samo a do e, ostalo kao nedostajuće), NOVA, šećeri, sol, masti, energija
+- [x] Samo hrana za ljude: provjeriti ima li među OFF proizvodima hrane za životinje (npr. kategorija `en:pet-foods`) i izbaciti je. Oprez: `en:animal-fats` je maslac, to ostaje
+- [x] Nelogične vrijednosti: negativne ili više od 100 g na 100 g
+- [x] Kategorije svedene na 8 do 12 razumljivih skupina; pravila dodjele vidljiva u bilježnici, ostatak ide u "ostalo"
+- [x] Aditivi: regex `e\d{3,4}[a-f]?` nakon uklanjanja razmaka i crtica (`en:e322i` u `e322`, `en:e150a` ostaje `e150a`)
+- [x] Cijene: samo retci s pravim barkodom (bez oblika `lanac:sifra`), pretvorba u broj, izbacivanje nula
+- [x] Cijena po jedinici: pronaći retke u kojima je prepisana cijena pakiranja i odrediti je li jedinica kg ili L
+- [x] Tablica odluka o čišćenju: korak, broj zahvaćenih redaka, razlog
+
+**Rezultat (29. 12. 2026.):** 476 proizvoda (izbačene 2 kozmetike, hrane za životinje nema), 767 parova proizvod i aditiv, 336 proizvoda s cijenom, od toga 334 s cijenom po jedinici. I ocjenu i cijenu po jedinici ima 310 proizvoda (a 60, b 26, c 80, d 68, e 76).
+
+**Kategorije (odluka: Lovro):** 8 kategorija i "ostalo". Žitarice za doručak idu u "ostalo", pa ono čini 58 proizvoda, od toga 42 žitarice. Umaci, ulja i začini imaju samo 16 proizvoda s ocjenom i cijenom, pa ih u pitanju o cijenama ne tumačiti.
+
+**Skraćivanje bilježnice:** proba iz faze 1 izbačena je jer je isti posao napravljen za sve proizvode; njezini rezultati ostaju zapisani u fazi 1 ovog plana.
+
+**Za fazu 4:** učitavanje cijena i `explode` već su napravljeni u fazi 3. Neke su cijene u cjenicima očito krive (npr. Nutella 30,99 u lancu `pivac`), zato medijan.
 
 ## Faza 4: Integracija i značajke fotografija
 
